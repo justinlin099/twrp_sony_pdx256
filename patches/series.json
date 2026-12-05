@@ -3,7 +3,7 @@
     "path": "bootable/recovery",
     "revision": "426b747737e7ce9e9e17da5b4d2ba883f296aec7",
     "patch": "patches/bootable-recovery.patch",
-    "sha256": "335c9c813a3ac73368fc7d68efb2c0a78c80b0a4e47b118fe69a6ef2ea1af66d"
+    "sha256": "536ce05ceff52ee64ff3cd8f8daa361b08cbf09fcacb47032ce19cad88c80497"
   },
   {
     "path": "system/vold",

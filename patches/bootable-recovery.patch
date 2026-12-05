@@ -3393,7 +3393,7 @@ index b257780..95200c2 100644
  int main(int argc, char **argv) {
  	// Recovery needs to install world-readable files, so clear umask
  	// set by init
-@@ -373,6 +1400,37 @@ int main(int argc, char **argv) {
+@@ -373,6 +1400,64 @@ int main(int argc, char **argv) {
  	datamedia = true;
  #endif
  
@@ -3418,6 +3418,33 @@ index b257780..95200c2 100644
 +			printf("Sony bootstrap: vendor is not verified read-only\n");
 +			return EXIT_FAILURE;
 +		}
++		// KeyMint binds storage keys to the installed firmware's security versions.
++		// Use TWRP's slot-aware, read-only property readers before starting the HALs.
++		struct FirmwareProperty {
++			const char* name;
++			std::string value;
++		};
++		const FirmwareProperty firmware_properties[] = {
++			{"ro.build.version.release", TWFunc::System_Property_Get("ro.build.version.release")},
++			{"ro.build.version.sdk", TWFunc::System_Property_Get("ro.build.version.sdk")},
++			{"ro.build.version.security_patch", TWFunc::System_Property_Get("ro.build.version.security_patch")},
++			{"ro.vendor.build.security_patch", TWFunc::Partition_Property_Get(
++				"ro.vendor.build.security_patch", PartitionManager, "/vendor", "build.prop")},
++		};
++		for (const auto& prop : firmware_properties) {
++			if (prop.value.empty()) {
++				printf("Sony bootstrap: cannot read installed firmware property %s\n", prop.name);
++				return EXIT_FAILURE;
++			}
++		}
++		for (const auto& prop : firmware_properties) {
++			if (TWFunc::Property_Override(prop.name, prop.value) != 0 ||
++				android::base::GetProperty(prop.name, "") != prop.value) {
++				printf("Sony bootstrap: cannot apply installed firmware property %s\n", prop.name);
++				return EXIT_FAILURE;
++			}
++			printf("Sony bootstrap: installed %s=%s\n", prop.name, prop.value.c_str());
++		}
 +		if (property_set("sys.xperia.fbe_probe", "1") != 0)
 +			return EXIT_FAILURE;
 +		printf("Sony bootstrap: security service startup requested\n");
@@ -3431,7 +3458,7 @@ index b257780..95200c2 100644
  	property_set("ro.twrp.boot", "1");
  	property_set("ro.twrp.version", TW_VERSION_STR);
  
-@@ -380,11 +1438,6 @@ int main(int argc, char **argv) {
+@@ -380,11 +1465,6 @@ int main(int argc, char **argv) {
  	property_set("ro.twrp.target.devices", TARGET_OTA_ASSERT_DEVICE);
  #endif
  
@@ -3443,7 +3470,7 @@ index b257780..95200c2 100644
  	startupArgs startup;
  	startup.parse(&argc, &argv);
  	android::base::SetProperty(TW_FASTBOOT_MODE_PROP, startup.Get_Fastboot_Mode() ? "1" : "0");
-@@ -410,8 +1463,17 @@ int main(int argc, char **argv) {
+@@ -410,8 +1490,17 @@ int main(int argc, char **argv) {
  	}
  #endif
  
@@ -3462,7 +3489,7 @@ index b257780..95200c2 100644
  
  	if (!startup.Get_Fastboot_Mode()) PartitionManager.Setup_Fstab_Partitions(true);
  
-@@ -470,6 +1532,7 @@ int main(int argc, char **argv) {
+@@ -470,6 +1559,7 @@ int main(int argc, char **argv) {
  			DataManager::SetValue("tw_battery", value);
  
  			// Sleep for a specified interval (e.g., 1 second) before checking again

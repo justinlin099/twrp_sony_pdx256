@@ -2,6 +2,10 @@
 
 XQ-FS72 (pdx256) / firmware 71.2.A.2.35 / TWRP 3.7.1_14.
 
+The factory dependencies are based on 71.2.A.2.35. Recovery reads the Android
+version and security patch levels from the active slot before starting KeyMint.
+Pattern unlock and internal storage were verified on stock 71.2.A.2.70.
+
 ## Related repositories
 
 | Repository | Purpose | Branch |

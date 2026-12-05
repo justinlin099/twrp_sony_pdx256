@@ -50,6 +50,8 @@ run_url = f"https://github.com/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GIT
 (root / 'release-notes.md').write_text(
     f'TWRP {args.version} for Xperia 1 VII (pdx256 / XQ-FS72).\n\n'
     'Firmware base: 71.2.A.2.35.\n\n'
+    'Reads Android version and security patch levels from the active slot before starting KeyMint.\n'
+    'Pattern unlock and internal storage verified on stock 71.2.A.2.70.\n\n'
     f'- Build: [{build}]({run_url})\n'
     f"- Source commit: `{env['GITHUB_SHA']}`\n"
     f'- Image: `{name}.img` (100 MiB)\n'

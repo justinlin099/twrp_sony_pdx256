@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "model": "XQ-FS72",
+  "firmware": "71.2.A.2.70",
+  "slot": "a",
+  "image": "twrp-3.7.1_14-pdx256-20261205.img",
+  "sha256": "59ddf1336eae7be09b397c82e5b6254f247ac3eb530757a6e9a1b7affff11e3a",
+  "size_bytes": 104857600,
+  "build": "incremental build of pinned TWRP source with exported patch verification",
+  "properties_read_via": "TWFunc::System_Property_Get and TWFunc::Partition_Property_Get before security service startup",
+  "runtime_properties": {
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.security_patch": "2026-11-01",
+    "ro.vendor.build.security_patch": "2026-11-01"
+  },
+  "verified": [
+    "AVB signature and footer",
+    "SELinux delta contains only recovery vendor_security_patch_level_prop file write",
+    "only recovery binary, init slot paths, and SELinux policy changed from release image",
+    "metadata mount",
+    "Gatekeeper authentication",
+    "KeyMint begin and finish",
+    "CE key installation",
+    "native Data registration",
+    "internal storage confirmed by user"
+  ],
+  "other_firmware_versions_tested_after_change": [],
+  "other_slots_tested_after_change": []
+}
